@@ -45,11 +45,7 @@ import { Producto, Size } from "../interfaces/models.js";
       try {
         // Formatos de fecha soportados
         const formatos = [
-          /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/, // YYYY-MM-DD HH:MM:SS
-          /^\d{4}-\d{2}-\d{2}$/, // YYYY-MM-DD
-          /^\d{2}\/\d{2}\/\d{4} \d{2}:\d{2}:\d{2}$/, // DD/MM/YYYY HH:MM:SS
-          /^\d{2}\/\d{2}\/\d{4}$/, // DD/MM/YYYY
-          /^\d{2}-\d{2}-\d{4} \d{2}:\d{2}:\d{2}$/, // DD-MM-YYYY HH:MM:SS
+          /^\d{2}-\d{2}-\d{4} \d{2}:\d{2}$/, // DD-MM-YYYY HH:MM
           /^\d{2}-\d{2}-\d{4}$/, // DD-MM-YYYY
         ];
   
@@ -57,19 +53,11 @@ import { Producto, Size } from "../interfaces/models.js";
   
         // Intentar parsear con diferentes formatos
         if (formatos[0].test(fechaStr) || formatos[1].test(fechaStr)) {
-          // Formato ISO (YYYY-MM-DD)
-          fechaObj = new Date(fechaStr);
-        } else if (formatos[2].test(fechaStr) || formatos[3].test(fechaStr)) {
-          // Formato DD/MM/YYYY
-          const partes = fechaStr.split(/[\/\s]/);
-          const [dia, mes, año] = partes[0].split('/');
-          const tiempo = partes[1] || '00:00:00';
-          fechaObj = new Date(`${año}-${mes}-${dia} ${tiempo}`);
-        } else if (formatos[4].test(fechaStr) || formatos[5].test(fechaStr)) {
           // Formato DD-MM-YYYY
           const partes = fechaStr.split(/[\-\s]/);
-          const [dia, mes, año] = partes[0].split('-');
-          const tiempo = partes[1] || '00:00:00';
+          console.log(partes);
+          const [dia, mes, año] = partes;
+          const tiempo = partes[3] || '00:00:00';
           fechaObj = new Date(`${año}-${mes}-${dia} ${tiempo}`);
         }
   
