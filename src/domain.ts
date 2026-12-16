@@ -78,7 +78,7 @@ export function buildProductoPedido(catalogo: Producto[], item: ItemSolicitado):
     if (producto.estatus === false) throw new DomainError(`"${producto.name}" está inactivo`);
     if (!producto.sizes?.length) throw new DomainError(`"${producto.name}" no tiene tamaños con precio`);
 
-    let size = item.tamano
+    const size = item.tamano
         ? producto.sizes.find(s => normalize(s.size) === normalize(item.tamano!))
         : producto.sizes.length === 1
             ? producto.sizes[0]
